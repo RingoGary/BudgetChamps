@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="./assets/web.png">
+    <title>Savings - BudgetChamp</title>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container container">
+            <h1 class="header-title">BudgetChamp</h1>
+            <div class="header-nav">
+                <a href="./homepage.html" class="header-link">Homepage</a>
+                <a href="./savings.html" class="header-link active">Savings</a>
+                <a href="./tracking.html" class="header-link">Tracking</a>
+            </div>
+            <div class="header-user">
+                <img src="./assets/user.png">
+            </div>
+        </div>
+    </header>
+    <div class="saving">
+        <button class="btn btn-saving popup-trigger" data-target="popup-edit-saving-title">
+            <span id="saving-title">Dana Motor</span>
+            <i class="fa fa-edit"></i>
+        </button>
+        <div class="saving-info">
+            <h3 class="saving-title">Nilai Tabungan</h3>
+            <p class="saving-display">Rp <strong id="saving-value">3,891,882</strong></p>
+        </div>
+        <div class="saving-actions">
+            <button class="saving-action popup-trigger" data-target="popup-add-saving-value">
+                <i class="fa fa-link"></i>
+                Top Up
+            </button>
+            <button class="saving-action popup-trigger" data-target="popup-sub-saving-value">
+                <i class="fa fa-wallet"></i>
+                Withdraw
+            </button>
+            <button class="saving-action">
+                <i class="fa fa-bell"></i>
+                Notification
+            </button>
+        </div>
+        <div class="saving-progress">
+            <p class="saving-description">Wah! Terus lanjutkan tabunganmu setiap hari! Jangan lupa untuk mengaktifkan notifikasi untuk pemberitahuan setiap hari</p>
+            <div class="saving-showcase">
+                <i class="fa fa-circle-dot"></i>
+                <div class="saving-wrap">
+                    <div class="saving-info">
+                        <h3 class="saving-title">Target Kamu</h3>
+                        <p class="saving-display">Rp <strong>30,000,000</strong></p>
+                    </div>
+                    <div class="saving-progress-bar">
+                        <div class="progress">
+                            <div class="progress-indicator" style="width: 13%"></div>
+                        </div>  
+                        <span class="saving-progress-label">13%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer container">
+        <p class="footer-title">Follow us on our social media</p>
+        <div class="footer-links">
+            <a href="#" class="footer-link">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+            <a href="#" class="footer-link">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="footer-link">
+                <i class="fab fa-facebook"></i>
+            </a>
+        </div>
+        <p class="footer-copy">&copy; 2024 Copyright by BudgetChamp All Rights Reserved.</p>
+    </footer>
+    <div class="popup" id="popup-edit-saving-title">
+        <form class="popup-box" name="form-edit-saving-title">
+            <label for="saving-sub-input">Masukkan Nama</label>
+            <input type="text" placeholder="" name="input" id="saving-sub-input">
+            <div class="button-group">
+                <button type="button" class="btn-back" id="back-edit-saving-title">Back</button>
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+    <div class="popup" id="popup-add-saving-value">
+        <form class="popup-box" name="form-add-saving-value">
+            <label for="saving-add-input">Masukkan Jumlah</label>
+            <input type="number" min="0" placeholder="Rp" name="input" id="saving-add-input">
+            <div class="button-group">
+                <button type="button" class="btn-back" id="back-add-saving-value">Back</button>
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+    <div class="popup" id="popup-sub-saving-value">
+        <form class="popup-box" name="form-sub-saving-value">
+            <label for="saving-sub-input">Masukkan Jumlah</label>
+            <input type="number" min="0" placeholder="Rp" name="input" id="saving-sub-input">
+            <div class="button-group">
+                <button type="button" class="btn-back" id="back-sub-saving-value">Back</button>
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

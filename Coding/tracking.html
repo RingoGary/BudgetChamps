@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon:ital@0;1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="./assets/web.png">
+    <title>Tracking - BudgetChamp</title>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container container">
+            <h1 class="header-title">BudgetChamp</h1>
+            <div class="header-nav">
+                <a href="./homepage.html" class="header-link">Homepage</a>
+                <a href="./savings.html" class="header-link">Savings</a>
+                <a href="./tracking.html" class="header-link active">Tracking</a>
+            </div>
+            <div class="header-user">
+                <img src="./assets/user.png">
+            </div>
+        </div>
+    </header>
+    <div class="tracking">
+        <div class="tracking-section">
+            <select class="tracking-select" id="date">
+                <option value="january">January</option>
+                <option value="february">February</option>
+                <option value="march">March</option>
+                <option value="april">April</option>
+                <option value="may">May</option>
+                <option value="june">June</option>
+            </select>
+            <div class="tracking-wrap">
+                <div class="saving-info">
+                    <h3 class="saving-title">Total Pengeluaran</h3>
+                    <p class="saving-display">Rp <strong id="total-amount">5,731,413</strong></p>
+                </div>
+                <form class="tracking-form" id="expense-form">
+                    <input type="number" id="expense-amount" placeholder="Rp" required>
+                    <input type="text" id="expense-name" placeholder="Nama Pengeluaran" required>
+                    <select class="tracking-select" id="expense-category" required>
+                        <option value="" disabled selected>Kategori Pengeluaran</option>
+                        <option value="Makanan / Minuman">Makanan / Minuman</option>
+                        <option value="Hiburan">Hiburan</option>
+                        <option value="Transportasi">Transportasi</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+            <div class="tracking-outer">
+                <h3 class="tracking-title">History</h3>
+                <div class="tracking-box">
+                    <table class="tracking-table" id="history-list">
+                        <tr>
+                            <td>Rp 81,500</td>
+                            <td>Moon Chicken</td>
+                            <td>Makanan / Minuman</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 450,000</td>
+                            <td>Stean</td>
+                            <td>Hiburan</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 400,000</td>
+                            <td>Token Listrik</td>
+                            <td>Lainnya</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 126,765</td>
+                            <td>Grab</td>
+                            <td>Transportasi</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 92,850</td>
+                            <td>KFC</td>
+                            <td>Makanan / Minuman</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 21,300</td>
+                            <td>GoRide</td>
+                            <td>Transportasi</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 44,890</td>
+                            <td>Mille Billiard</td>
+                            <td>Hiburan</td>
+                        </tr>
+                        <tr>
+                            <td>Rp 56,782</td>
+                            <td>J.Co</td>
+                            <td>Makanan / Minuman</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="tracking-outer">
+                <h3 class="tracking-title">Analysis</h3>
+                <div class="tracking-box">
+                    <ul>
+                        <li>Rp 3,432,973 - Makanan / Minuman</li>
+                        <li>Rp 985,500 - Hiburan</li>
+                        <li>Rp 719,760 - Transportasi</li>
+                        <li>Rp 800,000 - lainnya</li>
+                    </ul>
+                    <hr>
+                    <p>Anda terlihat paling banyak mengeluarkan untuk Kategori Maknanan / Minuman. Kami menyarankan agar Kategori Hiburan dapat dihemat, karena melewati batas 10% dari total pengeluaran.</p>
+                </div>
+            </div>
+        </div>
+        <div class="tracking-section">
+            <img src="./assets/chart.png" class="tracking-chart">
+        </div>
+    </div>  
+    <footer class="footer container">
+        <p class="footer-title">Follow us on our social media</p>
+        <div class="footer-links">
+            <a href="#" class="footer-link">
+                <i class="fab fa-x-twitter"></i>
+            </a>
+            <a href="#" class="footer-link">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="footer-link">
+                <i class="fab fa-facebook"></i>
+            </a>
+        </div>
+        <p class="footer-copy">&copy; 2024 Copyright by BudgetChamp All Rights Reserved.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+        document.getElementById('expense-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const amount = parseInt(document.getElementById('expense-amount').value);
+        const name = document.getElementById('expense-name').value;
+        const category = document.getElementById('expense-category').value;
+
+        if (amount && name && category) {
+            
+            const historyList = document.getElementById('history-list');
+            const newHistoryRow = document.createElement('tr');
+
+            const amountCell = document.createElement('td');
+            amountCell.textContent = `Rp ${amount.toLocaleString('id-ID')}`;
+
+            const nameCell = document.createElement('td');
+            nameCell.textContent = name;
+
+            const categoryCell = document.createElement('td');
+            categoryCell.textContent = category;
+
+            newHistoryRow.appendChild(amountCell);
+            newHistoryRow.appendChild(nameCell);
+            newHistoryRow.appendChild(categoryCell);
+
+            historyList.insertBefore(newHistoryRow, historyList.firstChild);
+
+            updateTotal(amount);
+
+            document.getElementById('expense-form').reset();
+        } else {
+            alert('Please fill in all fields.');
+        }
+        });
+
+        function updateTotal(newAmount) {
+            const totalElement = document.getElementById('total-amount');
+            const currentTotal = parseInt(totalElement.textContent.replace(/[^0-9]/g, ''));
+            const updatedTotal = currentTotal + newAmount;
+            totalElement.textContent = updatedTotal.toLocaleString('id-ID');
+        }
+        });
+
+    </script>
+</body>
+</html>
